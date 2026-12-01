@@ -14,13 +14,17 @@ disableKinds = ["taxonomy", "term", "rss", "section"]
   tagline = ""
   # Used by search engines and link previews (LinkedIn, Slack, ...).
   description = ""
-  # Shown under your name and in Contact. Leave empty until you decide to publish it.
+  # Linked under your name on the home page. Leave empty until you decide to publish it.
   email = ""
 
-  # Profiles linked under your name and in Contact, in this order. Copy this block once per profile:
-  # [[params.profiles]]
-  #   name = "GitHub"
-  #   url = "https://github.com/..."
+  # Profiles linked under your name on the home page, after CV, in this order.
+  # To add one, copy a block and change the name and url.
+  [[params.profiles]]
+    name = "Google Scholar"
+    url = "https://scholar.google.com/citations?user=uNo-1v4AAAAJ&hl=en"
+  [[params.profiles]]
+    name = "GitHub"
+    url = "https://github.com/anTIMattErz"
 
 # The pages in the sidebar, in order.
 [[menus.main]]

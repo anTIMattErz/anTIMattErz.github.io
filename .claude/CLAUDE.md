@@ -56,7 +56,7 @@ The first redesign went live on 2026-09-22 as one long main page. On 2026-12-01 
 - Photos: GitHub Pages caps the published site at 1 GB and recommends source repos stay under 1 GB (checked 2026-09-22). Git keeps every committed version and the repo is public, so commit web-sized exports only, never originals.
 
 ## Open decisions (ask the user before acting)
-- **Voice and contact details**: first vs third person, and which contact details and profiles to publish.
+- **Voice and contact details**: first vs third person, and whether to publish an email address. Profiles are settled: Google Scholar and GitHub, after CV under the name (the user's call, 2026-12-01).
 
 ## Still to do
 1. The user fills in the content; `hugo server` lists what's missing.

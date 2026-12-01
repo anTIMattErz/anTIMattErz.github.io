@@ -8,10 +8,10 @@
 {{- range site.Params.profiles }}
   {{- $links = $links | append (dict "name" .name "url" .url) }}
 {{- end }}
-{{- $todo := not (or site.Params.email site.Params.profiles) }}
+{{- $todo := not site.Params.email }}
 {{- if or $links (and $todo (not hugo.IsProduction)) }}
 <p class="links intro-links">
   {{- range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
-  {{- if $todo }}{{ partial "todo.html" (dict "page" $ "text" "email and profiles (hugo.toml)") }}{{ end -}}
+  {{- if $todo }}{{ partial "todo.html" (dict "page" $ "text" "email (hugo.toml), if you want it shown") }}{{ end -}}
 </p>
 {{- end }}
