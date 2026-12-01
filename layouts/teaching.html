@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- /* Teaching & Fellowships (content/teaching.md): one line per term, newest first, from
+       data/teaching.yaml and data/fellowships.yaml. A heading goes over each run of terms
+       with the same role and institution. */}}
+{{- $courses := partial "entries.html" "teaching" }}
+{{- $fellowships := partial "entries.html" "fellowships" }}
+<div class="page">
+  <header class="page-header" id="top">
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
+  {{- with .Content }}
+  <div class="prose">{{ . }}</div>
+  {{- end }}
+
+  {{- with $courses }}
+  <section id="teaching" class="section">
+    <h2 class="section-title">Teaching</h2>
+    {{- $group := "" }}
+    {{- range $i, $course := . }}
+      {{- $this := printf "%s · %s" .role .institution }}
+      {{- if ne $this $group }}
+        {{- if $i }}
+    </ol>
+        {{- end }}
+    <h3 class="subhead">{{ $this }}</h3>
+    <ol class="terms">
+        {{- $group = $this }}
+      {{- end }}
+      <li{{ if .todo }} class="is-todo"{{ end }}><span class="term">{{ .term }}</span><span class="term-title">{{ .title }}</span></li>
+      {{- if .todo }}{{ warnf "TODO on /teaching/: placeholder entry in data/teaching.yaml: %s" .title }}{{ end }}
+    {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- with $fellowships }}
+  <section id="fellowships" class="section">
+    <h2 class="section-title">Fellowships</h2>
+    <ol class="terms">
+      {{- range . }}
+      <li{{ if .todo }} class="is-todo"{{ end }}><span class="term">{{ .term }}</span><span class="term-title">{{ .title }}{{ with .institution }}<span class="meta"> · {{ . }}</span>{{ end }}</span></li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- if not (or $courses $fellowships) }}
+  <p>{{ partial "todo.html" (dict "page" . "text" "teaching (data/teaching.yaml) and fellowships (data/fellowships.yaml)") }}</p>
+  {{- end }}
+</div>
+{{ end }}

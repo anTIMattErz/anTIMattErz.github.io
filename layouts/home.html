@@ -1,171 +1,49 @@
 {{ define "main" }}
 {{- $drafting := not hugo.IsProduction }}
-{{- /* Which sections appear: all of them while drafting; on the live site, only the ones
-       with real content (see _partials/sections.html). */}}
-{{- $show := dict }}
-{{- range partial "sections.html" . }}{{ $show = merge $show (dict .id true) }}{{ end }}
+{{- $all := partial "entries.html" "publications" }}
+{{- $papers := where $all "kind" "paper" }}
+{{- $theses := where $all "kind" "thesis" }}
+<div class="page">
+  <header class="intro" id="top">
+    {{- partial "portrait.html" . }}
+    <div class="intro-text">
+      <h1 class="intro-name">{{ site.Title }}</h1>
+      {{- with site.Params.tagline }}
+      <p class="intro-tagline">{{ $.RenderString . }}</p>
+      {{- else }}{{ if $drafting }}
+      <p class="intro-tagline">{{ partial "todo.html" (dict "page" $ "text" "one line under your name (tagline in hugo.toml)") }}</p>
+      {{- end }}{{ end }}
+      {{- partial "contact-links.html" . }}
+    </div>
+  </header>
 
-<header class="hero" id="top">
-  {{- partial "banner.html" . }}
-  <div class="hero-text">
-    <h1 class="hero-name">{{ site.Title }}</h1>
-    {{- with site.Params.tagline }}
-    <p class="hero-tagline">{{ $.RenderString . }}</p>
-    {{- else }}{{ if $drafting }}
-    <p class="hero-tagline">{{ partial "todo.html" (dict "page" $ "text" "one line under your name (tagline in hugo.toml)") }}</p>
-    {{- end }}{{ end }}
-    {{- partial "contact-links.html" . }}
-  </div>
-</header>
-
-{{- if $show.about }}
-<section id="about" class="section">
-  <h2 class="section-title">About</h2>
-  <div class="prose">
+  {{- /* Research interests: content/_index.md */}}
+  {{- if or $drafting (ne (strings.TrimSpace (plainify .Content)) "") }}
+  <div class="prose interests">
     {{ .Content }}
   </div>
-</section>
-{{- end }}
-
-{{- if $show.projects }}
-<section id="projects" class="section">
-  <h2 class="section-title">Projects</h2>
-  {{- with (where site.RegularPages "Section" "projects").ByWeight }}
-  <div class="cards">
-    {{- range . }}{{ partial "entry.html" . }}{{ end }}
-  </div>
-  {{- else }}
-  <p>{{ partial "todo.html" (dict "page" . "text" "projects: one folder per project in content/projects/ (template: archetypes/projects.md)") }}</p>
   {{- end }}
-</section>
-{{- end }}
 
-{{- if $show.research }}
-<section id="research" class="section">
-  <h2 class="section-title">Research</h2>
-  {{- range (where site.RegularPages "Section" "research").ByWeight }}
-  {{- partial "entry.html" . }}
-  {{- end }}
-</section>
-{{- end }}
-
-{{- if $show.publications }}
-<section id="publications" class="section">
-  {{- $all := partial "entries.html" "publications" }}
-  {{- $papers := where $all "kind" "ne" "thesis" }}
-  {{- $theses := where $all "kind" "thesis" }}
-  {{- $both := and $papers $theses }}
-  <h2 class="section-title">{{ if $papers }}Publications{{ if $theses }} &amp; Theses{{ end }}{{ else }}Theses{{ end }}</h2>
   {{- with $papers }}
-  {{- if $both }}<h3 class="subhead">Papers</h3>{{ end }}
-  <ol class="refs">{{ range . }}{{ partial "ref.html" . }}{{ end }}</ol>
+  <section id="publications" class="section">
+    <h2 class="section-title">Publications</h2>
+    <ol class="pubs">
+      {{- range . }}{{ partial "publication.html" (dict "page" $ "pub" .) }}{{ end }}
+    </ol>
+  </section>
   {{- end }}
+
   {{- with $theses }}
-  {{- if $both }}<h3 class="subhead">Theses</h3>{{ end }}
-  <ol class="refs">{{ range . }}{{ partial "ref.html" . }}{{ end }}</ol>
+  <section id="theses" class="section">
+    <h2 class="section-title">Theses</h2>
+    <ol class="pubs">
+      {{- range . }}{{ partial "publication.html" (dict "page" $ "pub" .) }}{{ end }}
+    </ol>
+  </section>
   {{- end }}
+
   {{- if not $all }}
   <p>{{ partial "todo.html" (dict "page" . "text" "publications and theses (data/publications.yaml)") }}</p>
   {{- end }}
-</section>
-{{- end }}
-
-{{- if $show.talks }}
-<section id="talks" class="section">
-  <h2 class="section-title">Talks</h2>
-  {{- with partial "entries.html" "talks" }}
-  <ol class="refs">{{ range . }}{{ partial "ref.html" . }}{{ end }}</ol>
-  {{- else }}
-  <p>{{ partial "todo.html" (dict "page" . "text" "talks (data/talks.yaml)") }}</p>
-  {{- end }}
-</section>
-{{- end }}
-
-{{- if $show.teaching }}
-<section id="teaching" class="section">
-  {{- $courses := partial "entries.html" "teaching" }}
-  {{- $fellowships := partial "entries.html" "fellowships" }}
-  <h2 class="section-title">Teaching{{ if $fellowships }} &amp; Fellowships{{ end }}</h2>
-  {{- /* One line per term; a heading over each run of terms with the same role and institution */}}
-  {{- $group := "" }}
-  {{- range $i, $course := $courses }}
-    {{- $this := printf "%s · %s" .role .institution }}
-    {{- if ne $this $group }}
-      {{- if $i }}
-  </ol>
-      {{- end }}
-  <h3 class="subhead">{{ $this }}</h3>
-  <ol class="terms">
-      {{- $group = $this }}
-    {{- end }}
-    <li{{ if .todo }} class="is-todo"{{ end }}><span class="term">{{ .term }}</span><span class="term-title">{{ .title }}</span></li>
-    {{- if .todo }}{{ warnf "TODO on /: placeholder entry in data/teaching.yaml: %s" .title }}{{ end }}
-  {{- end }}
-  {{- if $courses }}
-  </ol>
-  {{- end }}
-  {{- with $fellowships }}
-  <h3 class="subhead">Fellowships</h3>
-  <ol class="terms">
-    {{- range . }}
-    <li{{ if .todo }} class="is-todo"{{ end }}><span class="term">{{ .term }}</span><span class="term-title">{{ .title }}{{ with .institution }}<span class="meta"> · {{ . }}</span>{{ end }}</span></li>
-    {{- end }}
-  </ol>
-  {{- end }}
-  {{- if not (or $courses $fellowships) }}
-  <p>{{ partial "todo.html" (dict "page" . "text" "teaching (data/teaching.yaml) and fellowships (data/fellowships.yaml)") }}</p>
-  {{- end }}
-</section>
-{{- end }}
-
-{{- if $show.education }}
-<section id="education" class="section">
-  <h2 class="section-title">Education</h2>
-  {{- with partial "entries.html" "education" }}
-  <ul class="education">
-    {{- range . }}
-    <li{{ if .todo }} class="is-todo"{{ end }}>
-      <div class="education-line">
-        <span class="degree">{{ .degree }}</span>
-        <span class="meta">{{ .years }}</span>
-      </div>
-      <div class="education-school">{{ .school }}{{ with .note }} · {{ . }}{{ end }}</div>
-    </li>
-    {{- end }}
-  </ul>
-  {{- else }}
-  <p>{{ partial "todo.html" (dict "page" . "text" "degrees (data/education.yaml)") }}</p>
-  {{- end }}
-</section>
-{{- end }}
-
-{{- if $show.cv }}
-<section id="cv" class="section">
-  <h2 class="section-title">CV &amp; Résumé</h2>
-  <p class="doc-links">
-    {{- if fileExists "static/resume.pdf" }}<a class="button" href="/resume.pdf">Résumé <span>PDF</span></a>
-    {{- else }}{{ partial "todo.html" (dict "page" . "text" "résumé: save it as static/resume.pdf") }}{{ end }}
-    {{- if fileExists "static/cv.pdf" }}<a class="button" href="/cv.pdf">Academic CV <span>PDF</span></a>
-    {{- else }}{{ partial "todo.html" (dict "page" . "text" "CV: save it as static/cv.pdf") }}{{ end -}}
-  </p>
-</section>
-{{- end }}
-
-{{- if $show.contact }}
-<section id="contact" class="section">
-  <h2 class="section-title">Contact</h2>
-  {{- if or site.Params.email site.Params.profiles }}
-  <ul class="contact">
-    {{- with site.Params.email }}
-    <li><span class="label">Email</span> <a href="mailto:{{ . }}">{{ . }}</a></li>
-    {{- end }}
-    {{- range site.Params.profiles }}
-    <li><span class="label">{{ .name }}</span> <a href="{{ .url }}">{{ .url | replaceRE `^https?://(www\.)?` "" }}</a></li>
-    {{- end }}
-  </ul>
-  {{- else }}
-  <p>{{ partial "todo.html" (dict "page" . "text" "contact details and profiles (hugo.toml)") }}</p>
-  {{- end }}
-</section>
-{{- end }}
+</div>
 {{ end }}

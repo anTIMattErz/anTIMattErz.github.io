@@ -6,6 +6,8 @@
 # The page puts a heading over each run of entries with the same role and institution.
 # Fellowships and other funding go in fellowships.yaml.
 
+- { term: "Summer 2026", title: "Real Analysis II (MATH 140B)", role: "Teaching assistant", institution: "UC Irvine" }
+- { term: "Summer 2026", title: "Elementary Differential Equations (MATH 3D)", role: "Teaching assistant", institution: "UC Irvine" }
 - { term: "Winter 2026", title: "Elementary Differential Equations (MATH 3D)", role: "Teaching assistant", institution: "UC Irvine" }
 - { term: "Summer 2025", title: "Calculus II (MATH 2B)", role: "Teaching assistant", institution: "UC Irvine" }
 - { term: "Spring 2025", title: "Elementary Differential Equations (MATH 3D)", role: "Teaching assistant", institution: "UC Irvine" }

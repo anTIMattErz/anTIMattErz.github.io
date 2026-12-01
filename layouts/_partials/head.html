@@ -6,23 +6,9 @@
 <meta name="description" content="{{ . | plainify }}">
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
-{{- if and hugo.IsProduction .IsPage (eq (strings.TrimSpace (plainify .Content)) "") }}
-{{- /* A page with no details yet: keep it out of search results until it has some. */}}
-<meta name="robots" content="noindex">
-{{- end }}
-<meta name="color-scheme" content="light dark">
-<script>
-  // Runs before the page is drawn: marks that JavaScript works, and applies a theme the visitor
-  // picked earlier with the sidebar button (otherwise the device's light/dark setting decides).
-  (() => {
-    const root = document.documentElement;
-    root.classList.add('js');
-    try {
-      const theme = localStorage.getItem('theme');
-      if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
-    } catch (e) {}
-  })();
-</script>
+<meta name="color-scheme" content="dark">
+{{- /* Runs before the page is drawn: marks that JavaScript works (the phone menu needs it). */}}
+<script>document.documentElement.classList.add('js');</script>
 {{- with resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}
@@ -30,8 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon_files/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/favicon_files/apple-touch-icon.png">
 <link rel="manifest" href="/favicon_files/site.webmanifest">
-<meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151719" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 {{- /* Link previews (LinkedIn, Slack, iMessage, ...) */}}
 <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
 <meta property="og:site_name" content="{{ site.Title }}">

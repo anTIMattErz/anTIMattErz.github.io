@@ -1,0 +1,31 @@
+{{- /* One paper or thesis on the home page, from data/publications.yaml.
+       The abstract opens and closes with a click (a <details> element, no JavaScript).
+       Math in the title or abstract tells the page to load MathJax. */}}
+{{- $page := .page }}
+{{- with .pub }}
+<li class="pub{{ if .todo }} is-todo{{ end }}">
+  <span class="pub-title">{{ $page.RenderString .title }}</span>
+  {{- $meta := slice }}
+  {{- with .coauthors }}{{ $meta = $meta | append (printf "with %s" .) }}{{ end }}
+  {{- with .status }}{{ $meta = $meta | append . }}{{ end }}
+  {{- with .venue }}{{ $meta = $meta | append . }}{{ end }}
+  {{- with .year }}{{ $meta = $meta | append (string .) }}{{ end }}
+  {{- with .advisor }}{{ $meta = $meta | append (printf "Advisor: %s" .) }}{{ end }}
+  {{- if or $meta .arxiv .links }}
+  <span class="pub-meta">
+    {{- range $i, $m := $meta }}{{ if $i }}<span class="sep"> · </span>{{ end }}<span>{{ $m }}</span>{{ end }}
+    {{- with .arxiv }}{{ if $meta }}<span class="sep"> · </span>{{ end }}<a href="https://arxiv.org/abs/{{ . }}">arXiv:{{ . }}</a>{{ end }}
+    {{- range .links }}<span class="sep"> · </span><a href="{{ .url }}">{{ .name }}</a>{{ end -}}
+  </span>
+  {{- end }}
+  {{- with .abstract }}
+  <details class="abstract">
+    <summary>Abstract</summary>
+    <div class="abstract-text">{{ $page.RenderString (dict "display" "block") . }}</div>
+  </details>
+  {{- else }}{{ if eq .kind "paper" }}
+  <span class="pub-meta">{{ partial "todo.html" (dict "page" $page "text" "abstract (data/publications.yaml), once the paper is posted") }}</span>
+  {{- end }}{{ end }}
+</li>
+{{- if .todo }}{{ warnf "TODO on /: placeholder entry in data/publications.yaml: %s" .title }}{{ end }}
+{{- end }}

@@ -1,18 +1,58 @@
-# Papers and theses, newest first. Fields:
-#   kind:    paper or thesis
-#   authors: "A. Author, B. Author" (leave out for your own theses)
-#   title:   "The title" (LaTeX math like $x^2$ works)
-#   venue:   "Journal, volume (pages)", "arXiv preprint", or "M.A. thesis, University"
-#   year:    2026
-#   links:   name/url pairs; a url like /papers/name.pdf serves a file saved in static/papers/
-# With no papers, the section is titled "Theses".
+# Papers and theses, newest first. The main page lists papers under Publications and theses under Theses.
+#
+# Papers (kind: paper):
+#   title:     "The title" (LaTeX math like $SO(3)$ works)
+#   coauthors: "A. Author and B. Author" (leave out for a paper of your own)
+#   status:    "Submitted November 2026", "In preparation", "Journal Name 12 (2027)", ...
+#   arxiv:     the arXiv ID only, e.g. 2611.26899; becomes a link to arxiv.org
+#   links:     more name/url pairs (published version, slides, code); a url like
+#              /papers/name.pdf serves a file saved in static/papers/
+#   abstract:  the abstract, shown when a visitor clicks "Abstract". LaTeX works.
+#
+# Theses (kind: thesis): title, venue, year, advisor, links.
+
+- kind: paper
+  title: "Analytic Aspects of $\\alpha$-Ricci Flow"
+  coauthors: "Anna Cusenza, Yifan Guo, Kuan-Hui Lee, and Xiaokang Wang"
+  status: "In preparation, expected January 2027"
+
+- kind: paper
+  title: "Steady Generalized Ricci Solitons with $SO(3)$ Symmetries in Dimension Three"
+  coauthors: "Eric Cochran"
+  status: "Submitted November 2026"
+  arxiv: "2611.26899"
+  abstract: >-
+    We completely classify all gradient, complete, steady generalized Ricci solitons in
+    dimension three with $SO(3)$ symmetry, extending a result of Podestá-Raffero. We further
+    extend this analysis to $n$-forms on $n$-manifolds with an $SO(n)$ symmetry.
+
+- kind: paper
+  title: "Classification of Steady Gradient Ricci-Yang-Mills Solitons on Surfaces"
+  status: "Submitted April 2026"
+  arxiv: "2604.25041"
+  abstract: >-
+    We construct string backgrounds in dimension 2 which connect the Hamilton cigar to the
+    round sphere. Specifically, we construct a 1-parameter family of rotationally symmetric
+    steady gradient Ricci-Yang-Mills solitons on surfaces, where we denote the parameter by
+    $\lambda\in[-2,\infty)$. At $\lambda=-2$ is the Hamilton cigar, for $-2<\lambda<0$ the
+    solitons are asymptotic to cylinders, at $\lambda=0$ is a complete noncompact soliton
+    forming a cusp at infinity, and as $\lambda$ approaches infinity the family approaches a
+    round point. Furthermore, we show any complete steady gradient Ricci-Yang-Mills soliton on
+    a surface must come from this family.
+
+- kind: thesis
+  title: "Low Dimensional Classifications for Generalized Ricci Solitons"
+  venue: "Ph.D. thesis (in progress), University of California, Irvine"
+  advisor: "Jeffrey Streets"
 
 - kind: thesis
   title: "Discrete Ricci Flow for Community Detection on Human Contact Networks"
   venue: "M.A. thesis, San Francisco State University"
   year: 2022
+  advisor: "David Bao"
 
 - kind: thesis
   title: "Wavelet Analysis of Northeastern US Climate Data"
   venue: "Undergraduate thesis, University of Oregon"
   year: 2017
+  advisor: "Greg Bothun"

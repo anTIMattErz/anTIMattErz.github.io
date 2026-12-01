@@ -1,6 +1,6 @@
 ---
 title: Style check
-# A draft, so it's never published. See it with `hugo server -D` at /research/style-check/.
+# A draft, so it's never published. See it with `hugo server -D` at /style-check/.
 draft: true
 build:
   list: never

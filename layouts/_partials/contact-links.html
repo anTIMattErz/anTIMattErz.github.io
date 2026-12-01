@@ -1,13 +1,17 @@
-{{- /* The row of links under your name: résumé, CV, email, profiles. */}}
-{{- $links := partial "docs.html" . }}
+{{- /* The row of links under your name: CV, résumé, email, profiles. */}}
+{{- $links := slice }}
+{{- if fileExists "static/cv.pdf" }}{{ $links = $links | append (dict "name" "CV" "url" "/cv/") }}{{ end }}
+{{- if fileExists "static/resume.pdf" }}{{ $links = $links | append (dict "name" "Résumé" "url" "/resume.pdf") }}{{ end }}
 {{- with site.Params.email }}
   {{- $links = $links | append (dict "name" "Email" "url" (printf "mailto:%s" .)) }}
 {{- end }}
 {{- range site.Params.profiles }}
   {{- $links = $links | append (dict "name" .name "url" .url) }}
 {{- end }}
-{{- with $links }}
-<p class="links hero-links">{{ range . }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
-{{- else }}{{ if not hugo.IsProduction }}
-<p class="hero-links">{{ partial "todo.html" (dict "page" $ "text" "links under your name: résumé, CV, email, profiles") }}</p>
-{{- end }}{{ end }}
+{{- $todo := not (or site.Params.email site.Params.profiles) }}
+{{- if or $links (and $todo (not hugo.IsProduction)) }}
+<p class="links intro-links">
+  {{- range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+  {{- if $todo }}{{ partial "todo.html" (dict "page" $ "text" "email and profiles (hugo.toml)") }}{{ end -}}
+</p>
+{{- end }}

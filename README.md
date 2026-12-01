@@ -7,30 +7,27 @@ The source for [mtwomack.dev](https://mtwomack.dev), built with [Hugo](https://g
 1. Install Hugo once: `winget install Hugo.Hugo.Extended` on Windows, `brew install hugo` on a Mac.
 2. In this folder, run `hugo server -D` and open http://localhost:1313. Pages reload as you save.
 
-`-D` includes drafts, such as the page at /research/style-check/ for checking how text, math, and figures look.
+`-D` includes drafts, such as the page at /style-check/ for checking how text, math, and figures look.
 
 ## Where things are
 
 | To change | Edit |
 |---|---|
+| The pages in the sidebar | `hugo.toml`, under `[[menus.main]]` |
 | The line under your name, email, profiles | `hugo.toml`, under `[params]` |
-| About | `content/_index.md` |
-| Projects | `content/projects/NAME/index.md`, one folder per project |
-| Research topics | `content/research/NAME/index.md`, with that topic's figures and PDFs in the same folder |
-| Publications and theses, talks, teaching, fellowships, education | `data/publications.yaml`, `data/talks.yaml`, `data/teaching.yaml`, `data/fellowships.yaml`, `data/education.yaml` (every list newest first) |
-| Résumé and CV | Save them as `static/resume.pdf` and `static/cv.pdf` |
-| Banner photo | `assets/images/agnewmeadowsmountains.jpg` |
+| Research interests (home page, under your name) | `content/_index.md` |
+| Publications and theses (home page) | `data/publications.yaml`: title, coauthors, status, arXiv ID, and the abstract that opens with a click |
+| Teaching and fellowships | `data/teaching.yaml`, `data/fellowships.yaml` (one line per term, newest first) |
+| CV page | Save the CV as `static/cv.pdf`; a résumé saved as `static/resume.pdf` gets a button there too |
+| Portrait beside your name | `assets/images/portrait.jpg`, a square photo with no location data |
 | Colors, fonts, spacing | `assets/css/main.css` |
-| Page structure | `layouts/` |
-
-To add a project or research topic, run `hugo new content projects/NAME/index.md` (or `research/NAME/index.md`). It creates the folder with the fields to fill in, each explained in a comment.
+| Page structure | `layouts/`: `home.html`, `teaching.html`, `cv.html` |
 
 ## Writing
 
 - **Math** is LaTeX, rendered by MathJax: `$...$` inline, and `$$...$$` on lines of their own for displayed equations. Put `\begin{equation} ... \label{name} \end{equation}` inside `$$...$$` to number an equation, and refer to it with `\eqref{name}`. Write a dollar sign that isn't math as `\$`. Your LaTeX macros go in `layouts/_partials/mathjax.html`.
 - **Figures**: put the image in the page's folder and write `![what it shows](plot.png "Caption")` on a line of its own. Hugo resizes it.
-- **Sections**: each `##` heading on a project or research page becomes an entry in that page's sidebar.
-- **TODOs**: missing content shows as a yellow TODO box in the preview, and `hugo server` lists every remaining one. The live site never shows TODOs; a section without content stays hidden until you fill it in.
+- **TODOs**: missing content shows as a yellow TODO box in the preview, and `hugo server` lists every remaining one. The live site never shows TODOs, and leaves out anything not filled in yet.
 
 ## Publishing
 

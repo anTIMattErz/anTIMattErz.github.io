@@ -3,14 +3,14 @@ locale = "en-US"
 title = "Michael Womack"
 
 # Only the academic side exists so far: no tags, categories, or RSS feed yet.
-disableKinds = ["taxonomy", "term", "rss"]
+disableKinds = ["taxonomy", "term", "rss", "section"]
 
 # Keep resized images in Hugo's cache folder, which the GitHub build reuses between runs.
 [caches.images]
   dir = ":cacheDir/images"
 
 [params]
-  # The line under your name at the top of the main page.
+  # The line under your name at the top of the home page.
   tagline = ""
   # Used by search engines and link previews (LinkedIn, Slack, ...).
   description = ""
@@ -21,6 +21,20 @@ disableKinds = ["taxonomy", "term", "rss"]
   # [[params.profiles]]
   #   name = "GitHub"
   #   url = "https://github.com/..."
+
+# The pages in the sidebar, in order.
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+[[menus.main]]
+  name = "Teaching & Fellowships"
+  pageRef = "/teaching"
+  weight = 2
+[[menus.main]]
+  name = "CV"
+  pageRef = "/cv"
+  weight = 3
 
 [markup]
   [markup.goldmark.parser]

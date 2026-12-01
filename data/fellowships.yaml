@@ -1,6 +1,7 @@
 # Fellowships and other funding, one entry per term, newest first.
-# Fields: term, title, institution. Shown as the Fellowships part of Teaching & Fellowships.
+# Fields: term, title, institution. Shown on the Teaching & Fellowships page.
 
+- { term: "Fall 2026",   title: "NSF RTG Fellow", institution: "UC Irvine" }
 - { term: "Spring 2026", title: "NSF RTG Fellow", institution: "UC Irvine" }
 - { term: "Fall 2025",   title: "NSF RTG Fellow", institution: "UC Irvine" }
 - { term: "Spring 2025", title: "NSF RTG Fellow", institution: "UC Irvine" }

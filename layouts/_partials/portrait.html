@@ -1,0 +1,12 @@
+{{- /* The portrait beside your name on the home page: assets/images/portrait.jpg, a square photo.
+       Hugo makes the small copies. */}}
+{{- with resources.Get "images/portrait.jpg" }}
+{{- $photo := . }}
+{{- $srcset := slice }}
+{{- range slice 200 320 480 }}
+  {{- $r := $photo.Fill (printf "%dx%d webp q80" . .) }}
+  {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
+{{- end }}
+{{- $img := $photo.Fill "320x320 webp q80" }}
+<img class="portrait" src="{{ $img.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 40rem) 7.5rem, 11rem" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Portrait of {{ site.Title }}">
+{{- end }}

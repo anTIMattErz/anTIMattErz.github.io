@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- /* The CV page (content/cv.md): a download button and a preview of static/cv.pdf.
+       Phones get only the buttons; their browsers open the PDF full screen. */}}
+<div class="page page-wide">
+  <header class="page-header" id="top">
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
+  {{- with .Content }}
+  <div class="prose">{{ . }}</div>
+  {{- end }}
+
+  {{- if fileExists "static/cv.pdf" }}
+  <p class="doc-links">
+    <a class="button" href="/cv.pdf" download="{{ replace site.Title " " "-" }}-CV.pdf">Download CV <span>PDF</span></a>
+    <a class="button button-quiet" href="/cv.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+    {{- if fileExists "static/resume.pdf" }}
+    <a class="button button-quiet" href="/resume.pdf">Résumé <span>PDF</span></a>
+    {{- else }}{{ partial "todo.html" (dict "page" . "text" "résumé (optional): save it as static/resume.pdf") }}{{ end }}
+  </p>
+  <div class="pdf-preview">
+    <iframe src="/cv.pdf#view=FitH&navpanes=0" title="Preview of {{ site.Title }}'s CV" loading="lazy"></iframe>
+  </div>
+  {{- else }}
+  <p>{{ partial "todo.html" (dict "page" . "text" "CV: save it as static/cv.pdf") }}</p>
+  {{- end }}
+</div>
+{{ end }}

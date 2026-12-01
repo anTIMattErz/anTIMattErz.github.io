@@ -1,18 +1,11 @@
 {{ define "main" }}
-<article class="article">
-  <header class="article-header" id="top">
-    {{- with .Parent }}
-    <p class="kicker"><a href="/#{{ $.Section }}">{{ .Title }}</a></p>
-    {{- end }}
-    <h1 class="article-title">{{ .Title }}</h1>
-    {{- with .Params.meta }}
-    <p class="article-meta">{{ . }}</p>
-    {{- end }}
+{{- /* Any other page written in Markdown (for now only the style check draft). */}}
+<article class="page">
+  <header class="page-header" id="top">
+    <h1 class="page-title">{{ .Title }}</h1>
     {{- with .Params.summary }}
-    <p class="article-summary">{{ $.RenderString . }}</p>
-    {{- else }}{{ if not hugo.IsProduction }}
-    <p class="article-summary">{{ partial "todo.html" (dict "page" . "text" "summary (summary in this page's front matter)") }}</p>
-    {{- end }}{{ end }}
+    <p class="page-summary">{{ $.RenderString . }}</p>
+    {{- end }}
     {{- with .Params.links }}
     <p class="links">{{ partial "links.html" $ }}</p>
     {{- end }}
@@ -20,6 +13,5 @@
   <div class="prose">
     {{ .Content }}
   </div>
-  <p class="article-back"><a href="/#{{ .Section }}">← Back to the main page</a></p>
 </article>
 {{ end }}
