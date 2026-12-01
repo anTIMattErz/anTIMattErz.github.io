@@ -68,17 +68,22 @@ a:hover { color: var(--accent-strong); }
 .skip-link:focus { top: 1rem; }
 
 
-/* ---------- Frame: sidebar on the left, reading column in the middle ---------- */
+/* ---------- Frame: the sidebar sits just left of the reading column, and the two are centered together ---------- */
 
 .frame {
   display: grid;
-  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  /* equal space | sidebar | reading column | equal space */
+  grid-template-columns:
+    minmax(0, 1fr) var(--sidebar)
+    minmax(0, calc(var(--measure) + 2 * var(--gutter))) minmax(0, 1fr);
   min-height: 100vh;
 }
-.main { min-width: 0; padding: clamp(2.5rem, 9vh, 5.5rem) var(--gutter) 4rem; }
-.page, .site-footer { max-width: var(--measure); margin-inline: auto; }
+.sidebar { grid-column: 2; }
+/* The main area also takes the space on the right, so the CV page can widen into it */
+.main { grid-column: 3 / 5; min-width: 0; padding: clamp(2.5rem, 9vh, 5.5rem) var(--gutter) 4rem; }
+.page, .site-footer { max-width: var(--measure); }
 /* The CV page: the same left edge as the other pages, but extending further right */
-.page-wide { max-width: var(--wide); margin-left: max(0px, calc((100% - var(--measure)) / 2)); margin-right: 0; }
+.page-wide { max-width: var(--wide); }
 
 
 /* ---------- Sidebar ---------- */
@@ -326,6 +331,8 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
   body { font-size: 1.08rem; }
   .frame { display: block; }
   .main { padding-top: 2.25rem; }
+  .page, .site-footer { margin-inline: auto; }
+  .page-wide { margin-left: max(0px, calc((100% - var(--measure)) / 2)); margin-right: 0; }
   .sidebar {
     position: sticky; z-index: 10;
     flex-direction: row; flex-wrap: wrap; align-items: center; gap: .5rem;
